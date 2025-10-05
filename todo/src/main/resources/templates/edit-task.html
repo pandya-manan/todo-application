@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task - Todo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<nav class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold">Todo App - <span th:text="${task.userDetails.userName}">User</span></h1>
+    <a th:href="@{/todo/tasks}" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 transition">Back</a>
+</nav>
+
+<div class="max-w-md mx-auto p-6 mt-10 bg-white shadow-lg rounded-lg">
+    <h2 class="text-lg font-semibold mb-4">Edit Task</h2>
+
+    <form th:action="@{/todo/tasks/update/{id}(id=${task.taskId})}" method="post" th:object="${task}" class="space-y-4">
+        <div>
+            <label class="block text-gray-700">Task Headline</label>
+            <input type="text" th:field="*{taskHeadline}" required
+                   class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div>
+            <label class="block text-gray-700">Task Description</label>
+            <textarea th:field="*{taskDescription}" required
+                      class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400"></textarea>
+        </div>
+        <div class="flex gap-4">
+            <div>
+                <label class="block text-gray-700">Start Date</label>
+                <input type="date" th:field="*{taskStartDate}" 
+                       class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+                <label class="block text-gray-700">End Date</label>
+                <input type="date" th:field="*{taskEndDate}" 
+                       class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+            </div>
+        </div>
+
+        <button type="submit" 
+                class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Update Task</button>
+    </form>
+</div>
+
+</body>
+</html>
